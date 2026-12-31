@@ -730,6 +730,32 @@ ToritenKabosu
                     Date = "2026-12-26T21:30:00Z"
                 };
                 AllModNews.Add(n31500);
+                var n36000 = new ModNews
+                {
+                    Number = 1000026,
+                    Title = "遂に正式リリース！",
+                    SubTitle = $"<{Main.ModColor}>TownOfHost-Fun v3.6.0.0</color>",
+                    ShortTitle = $"<{Main.ModColor}>★TOH-F v.3.6.0.0</color>",
+                    Text =
+@"ついに正式リリースです！
+
+長らくβ版として開発してきましたが、ようやく正式版として公開できるようになりました。
+テストプレイに協力してくださった皆さん、バグ報告をくださった皆さん、本当にありがとうございました！
+
+<b>【変更点】</b>
+・正式リリースに向けたバグ修正をたくさん
+・音声設定が効いていなかった問題の修正
+・その他いろいろ修正とパフォーマンス改善
+
+まだまだバグは残っていると思うので、見つけたら公式Discordサーバーで報告してもらえると助かります。
+これからもTOH-Fをよろしくお願いします！
+
+ToritenKabosu
+",
+                    Date = "2027-1-1T00:00:00Z"
+                };
+                AllModNews.Add(n36000);
+
 
                 AnnouncementPopUp.UpdateState = AnnouncementPopUp.AnnounceState.NotStarted;
             }

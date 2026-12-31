@@ -91,9 +91,9 @@ namespace TownOfHost
 
         //Sorry for many Japanese comments
         public const string PluginGuid = "com.toritenkabosu.townofhost-fun";
-        public const string PluginVersion = "3.1.5.2";//ほんとはx.y.z表記にしたかったけどx.y.z.km.ks表記だと警告だされる
-        public const string PluginShowVersion = "3.1.5<sub>.2.β</sub>";
-        public const string ModVersion = ".5.2";//リリースver用バージョン変更
+        public const string PluginVersion = "3.6.0.0";//ほんとはx.y.z表記にしたかったけどx.y.z.km.ks表記だと警告だされる
+        public const string PluginShowVersion = "3.6.0.0";
+        public const string ModVersion = ".6.0.0";//リリースver用バージョン変更
 
         /// 配布するデバッグ版なのであればtrue。リリース時にはfalseにすること。
 #if RELEASE
