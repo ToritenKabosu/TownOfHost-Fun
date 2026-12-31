@@ -52,7 +52,7 @@ namespace TownOfHost.Roles.Crewmate
         )
         {
             cd = 255f;
-            duration = 255f;
+            duration = 0f;
             count = (byte)Max.GetInt();
             countR = (byte)MaxR.GetInt();
             spawnedPos = Vector2.zero;
@@ -147,10 +147,12 @@ namespace TownOfHost.Roles.Crewmate
         public override void StartGameTasks()
         {
             cd = Cd.GetFloat();
+            duration = 0f;
         }
         public override void OnSpawn(bool initialState)
         {
             cd = Cd.GetFloat();
+            duration = 0f;
             // OnSpawnはSnapToが反映される前に呼ばれるので、ここでは位置を取らない。
             // 実際に歩いて移動した位置をOnFixedUpdateで記録する。
             waitingSpawnPos = true;

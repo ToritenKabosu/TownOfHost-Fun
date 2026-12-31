@@ -325,7 +325,7 @@ public static class CustomRoleManager
             {
                 Psychic.CanAbility(appearanceTarget);
                 Signal.UseAbility(info);
-                Baku.OnCheckMurderAsOthers(info);
+                if (!Baku.OnCheckMurderAsOthers(info)) return false;
             }
 
             //MurderPlayer用にinfoを保存
