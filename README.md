@@ -7,6 +7,8 @@ Portions of the materials contained herein are property of Innersloth LLC.<br>
 © Innersloth LLC.</i><br>
 </div>
 
+[![Discord](https://img.shields.io/discord/1399723941722853376?label=OfficialDiscord)](https://discord.gg/j3yrNdTEd)
+
 ## TOH-Fについて
 TOH-Fは、[TownOfHost-K](https://github.com/KYMario/TownOfHost-K/)に、役職/機能などを追加したModです。<br>
 このModを使用して発生したバグは、Innersloth様(Among Us公式)や他Mod様に報告せず、[TOH-Fの開発者](https://github.com/ToritenKabosu/TownOfHost-Fun/wiki/開発者)に報告してください。<br>
@@ -26,5 +28,5 @@ TOH-Fの詳細については、[Wiki](https://github.com/ToritenKabosu/TownOfHo
 <details open>
 <summary>注意事項</summary>
 - <b>このMODはTOH-Kの派生MODであり、派生元のTOH-Kとは一切関係ありません。</b><br>
-- このModはβ版です。予期しないバグが発生する可能性がありますので、ご理解のうえご利用ください。
+- このModはβ版ではありませんが、公開から間もない頃は予期しないバグが発生する可能性がありますので、ご理解のうえご利用ください。
 </details>
