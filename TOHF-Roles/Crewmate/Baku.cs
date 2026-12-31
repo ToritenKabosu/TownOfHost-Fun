@@ -237,7 +237,7 @@ namespace TownOfHost.Roles.Crewmate
                 // 居なければreturn、
                 // 2人以上いればRandom
                 // ただしRandom時にもアビリティ使用解除は行われる
-                var bakus = Instances?.Where(instance => instance.duration > 0f);
+                var bakus = Instances?.Where(instance => instance.duration > 0f && instance.Player.PlayerId != target.PlayerId);
                 if (bakus == null) return true;
                 if (bakus.Count() <= 0) return true;
                 num = 4;
