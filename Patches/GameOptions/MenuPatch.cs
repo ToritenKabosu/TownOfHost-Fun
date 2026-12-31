@@ -562,7 +562,7 @@ namespace TownOfHost
                 {
                     aiSearch.transform.localPosition = new Vector3(0f, 3.2f + 0.3f);
                     aiSearch.transform.localScale = new Vector3(0.4f, 0.4f, 0f);
-                    aiSearch?.gameObject?.SetActive(true);
+                    aiSearch?.gameObject?.SetActive(false); // aiSearchは一旦非アクティブで隠す
                     aiSearch.submitButton.OnPressed = (Action)(() =>
                     {
                         var AISearchObj = new GameObject("AISearch");
