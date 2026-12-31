@@ -125,7 +125,9 @@ static class Event
     {
         {CustomRoles.Altair,() => Tanabata},
         {CustomRoles.Vega,() => Tanabata},
-        {CustomRoles.Cakeshop , () => NowRoleEvent}
+        {CustomRoles.Cakeshop , () => NowRoleEvent},
+        {CustomRoles.SpeedStar, () => NowRoleEvent},
+        {CustomRoles.Chameleon, () => NowRoleEvent}
 
         // tohf
         ,
