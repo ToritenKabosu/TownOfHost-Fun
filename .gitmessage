@@ -1,0 +1,9 @@
+# 件名: Type: 内容（例: Fix: ホストが部屋に参加した直後のNull例外を修正）
+# 本文が必要な場合は、空行を挟んでここに書く
+
+
+# AIが関与したコミットでは、該当行の # を外して末尾に残す
+# Co-Authored-By: Muse <noreply@example.com>
+# Co-Authored-By: ZCode (GLM-5.4) <noreply@example.com>
+# Co-Authored-By: OpenCode (DeepSeek V4.1 Flash) <noreply@example.com>
+# Co-Authored-By: Buffy <noreply@example.com>

@@ -1,0 +1,15 @@
+{
+  "profiles": {
+    "TownOfHost": {
+      "commandName": "Project"
+    },
+    "起動/Launch": {
+      "commandName": "Executable",
+      "executablePath": "$(TOHF_AU)\\Among Us.exe"
+    },
+    "起動_2/Launch2": {
+      "commandName": "Executable",
+      "executablePath": "$(TOHF_AU_2)\\Among Us.exe"
+    }
+  }
+}

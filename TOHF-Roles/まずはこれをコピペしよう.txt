@@ -1,0 +1,47 @@
+/*
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using AmongUs.GameOptions;
+using Hazel;
+using TownOfHost.Roles.Core;
+using TownOfHost.Roles.Core.Interfaces;
+
+namespace TownOfHost.Roles.Impostor;
+    public sealed class ABC : RoleBase, IImpostor
+    {
+        public static readonly SimpleRoleInfo RoleInfo =
+            SimpleRoleInfo.Create(
+                typeof(ABC),
+                player => new ABC(player),
+                CustomRoles.ABC,
+                () => RoleTypes.Phantom,
+                CustomRoleTypes.Impostor,
+                10001600,
+                SetupOptionItem,
+                "Bb"
+            );
+        public ABC(PlayerControl player)
+        : base(
+            RoleInfo,
+            player
+        )
+        {
+            
+        }
+
+        enum Opts
+        {
+            
+        }
+
+        private static void SetupOptionItem()
+        {
+            
+        }
+    }
+*/ // インポスター役作るとき
+/*
+ = IntegerOptionItem.Create(RoleInfo, 10, Opts.Cooldown, new(5, 60, 5), 35, false)
+                .SetValueFormat(OptionFormat.Seconds);
+ */ // アビリティクールダウン

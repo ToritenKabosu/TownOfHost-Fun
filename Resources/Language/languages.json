@@ -1,0 +1,44 @@
+[
+  {
+    "id": 0,
+    "code": "en",
+    "file": "strings/English.json",
+    "name": "English"
+  },
+  {
+    "id": 11,
+    "code": "ja",
+    "file": "strings/Japanese.json",
+    "name": "Japanese"
+  },
+  {
+    "id": 13,
+    "code": "zh-Hans",
+    "file": "strings/SChinese.json",
+    "name": "SChinese"
+  },
+  {
+    "id": 14,
+    "code": "zh-Hant",
+    "file": "strings/TChinese.json",
+    "name": "TChinese"
+  },
+  {
+    "id": 5,
+    "code": "pt-BR",
+    "file": "strings/Brazilian.json",
+    "name": "Brazilian"
+  },
+  {
+    "id": 2,
+    "code": "ru",
+    "file": "strings/Russian.json",
+    "name": "Russian"
+  },
+  {
+    "id": 3,
+    "code": "pt-PT",
+    "file": "strings/Portuguese.json",
+    "name": "Portuguese"
+  }
+]

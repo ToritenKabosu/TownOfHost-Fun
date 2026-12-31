@@ -1,0 +1,31 @@
+name: Stale PullRequest
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+
+    permissions:
+      issues: write
+      pull-requests: write
+
+    steps:
+      - uses: actions/stale@v10
+        with:
+          days-before-pr-stale: 30
+          days-before-pr-close: -1
+          
+          stale-pr-label: Stale
+          
+          stale-pr-message: >
+            このPRは30日間更新がなかったため、`Stale`ラベルを付与しました。
+            必要であれば更新をお願いします。
+
+          days-before-issue-stale: -1
+          days-before-issue-close: -1
+
+          remove-stale-when-updated: true

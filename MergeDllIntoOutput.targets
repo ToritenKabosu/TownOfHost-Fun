@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--TOH-Fのdllに依存dllを埋め込み、いろいろな場所へdllをコピーするコード 通常は編集不要-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+	<!--環境変数 TOHF_AU が未設定なら、エラーを出して終わり-->
+	<Target Name="CheckTohfEnv" BeforeTargets="Build">
+		<Error Condition="'$(TOHF_AU)' == '' and '$(UseNuGetReferences)' != 'true'" Text="環境変数 TOHF_AU が設定されていません。wikiの「環境変数について」を参照してください。" />
+	</Target>
+	
+	<Target Name="MergeDependenciesIntoOutput" AfterTargets="Build">
+		<Message Text="=== Starting merge of dependent DLLs: $(TargetPath) ===" Importance="High" />
+		<!--TownOfHost-Fun.dllに含めるDLL-->
+		<ItemGroup>
+			<InputAssemblies Include="$(TargetPath)" />
+			<InputAssemblies Include="$(TargetDir)Csv.dll" />
+			<InputAssemblies Include="$(TargetDir)System.Text.Encoding.CodePages.dll" />
+			<InputAssemblies Include="$(TargetDir)NAudio.Core.dll" />
+		</ItemGroup>
+
+		<PropertyGroup>
+			<Pdb2PdbExe Condition="'$(Pdb2PdbExe)' == '' and Exists('$(MSBuildProjectDirectory)\tools\Microsoft.DiaSymReader.Pdb2Pdb.1.1.0-beta2-19528-01\tools\Pdb2Pdb.exe')">$(MSBuildProjectDirectory)\tools\Microsoft.DiaSymReader.Pdb2Pdb.1.1.0-beta2-19528-01\tools\Pdb2Pdb.exe</Pdb2PdbExe>
+			<Pdb2PdbExe Condition="'$(Pdb2PdbExe)' == '' and '$(PkgMicrosoft_DiaSymReader_Pdb2Pdb)' != ''">$(PkgMicrosoft_DiaSymReader_Pdb2Pdb)\tools\Pdb2Pdb.exe</Pdb2PdbExe>
+		</PropertyGroup>
+		<Exec Command="&quot;$(Pdb2PdbExe)&quot; &quot;$(TargetPath)&quot; /out &quot;$(TargetDir)$(AssemblyName).portable.pdb&quot;"
+			  Condition="'$(Pdb2PdbExe)' != '' and Exists('$(TargetDir)$(AssemblyName).pdb')" />
+		<Warning Text="Pdb2Pdb.exe が見つからないためPDB変換をスキップしました(NuGet restoreを実行してください)。"
+				 Condition="'$(Pdb2PdbExe)' == '' and Exists('$(TargetDir)$(AssemblyName).pdb')" />
+		
+		<PropertyGroup>
+			<ILRepackLibraryPath Condition="'$(UseNuGetReferences)' != 'true'">$(dotnetPath);$(TargetDir);$(BepInExPath)\core;$(BepInExPath)\interop</ILRepackLibraryPath>
+			<ILRepackLibraryPath Condition="'$(UseNuGetReferences)' == 'true'">$(TargetDir);$(PkgAmongUs_GameLibs_Steam_ToritenKabosu)\build;$(PkgBepInEx_Unity_IL2CPP)\lib\net6.0</ILRepackLibraryPath>
+		</PropertyGroup>
+		
+		<ILRepack
+            Parallel="true"
+            Internalize="true"
+			DebugInfo="true"
+            InputAssemblies="@(InputAssemblies)"
+            TargetKind="SameAsInput"
+            OutputFile="$(TargetPath)"
+			LibraryPath="$(ILRepackLibraryPath)"
+        />
+		<Message Text="=== Merge of dependent DLLs completed ===" Importance="High" />
+	</Target>
+
+	<Target Name="Copy" AfterTargets="MergeDependenciesIntoOutput"
+        Condition="Exists('$(OutputPath)$(AssemblyName).dll')">
+		<!-- いろいろな場所へDllとPDBがあればそれもコピー -->
+		<Copy Condition="'$(TOHF_AU)' != '' and Exists('$(TOHF_AU)')"
+			SourceFiles="$(OutputPath)$(AssemblyName).dll;$(OutputPath)$(AssemblyName).pdb"
+			DestinationFolder="$(TOHF_AU)\BepInEx\plugins\" />
+		<Copy Condition="'$(TOHF_AU_2)' != '' and Exists('$(TOHF_AU_2)')"
+            SourceFiles="$(OutputPath)$(AssemblyName).dll"
+            DestinationFolder="$(TOHF_AU_2)\BepInEx\plugins\" />
+		<Copy Condition="'$(TOHF_BepInExBundleTemp)' != '' and Exists('$(TOHF_BepInExBundleTemp)')"
+            SourceFiles="$(OutputPath)$(AssemblyName).dll"
+            DestinationFolder="$(TOHF_BepInExBundleTemp)\BepInEx\plugins\" />
+		<Copy Condition="'$(TOHF_DllTemp)' != '' and Exists('$(TOHF_DllTemp)')"
+            SourceFiles="$(OutputPath)$(AssemblyName).dll" DestinationFolder="$(TOHF_DllTemp)\" />
+	</Target>
+</Project>

@@ -1,0 +1,6 @@
+<Project>
+	<PropertyGroup>
+		<ILRepackLibraryPath Condition="'$(UseNuGetReferences)' != 'true'">$(dotnetPath);$(TargetDir);$(BepInExPath)\core;$(BepInExPath)\interop</ILRepackLibraryPath>
+		<ILRepackLibraryPath Condition="'$(UseNuGetReferences)' == 'true'">$(TargetDir);$(PkgAmongUs_GameLibs_Steam)\build;$(PkgBepInEx_Unity_IL2CPP)\lib\net6.0</ILRepackLibraryPath>
+	</PropertyGroup>
+</Project>

@@ -1,0 +1,10 @@
+{
+  "Chameleon": "カメレオン",
+  "ChameleonInfo": "あんなのやこんなのに",
+  "ChameleonInfoLong": "ターン毎に所属しているチームが異なる。\nゲーム終了時点に所属していたチームが勝利すると自身も勝利する",
+  "SpeedStar": "スピードスター",
+  "SpeedStarInfo": "ﾋﾟｭｳｳｳｳｳｳｳｳｳｳｳｳｳｳﾝ",
+  "SpeedStarInfoLong": "ワンクリックボタンを使用することで一定時間全員のスピードが設定値になる。",
+  "SpeedStarSpeed": "スピード",
+  "SpeedStarAbility": "ブースト"
+}

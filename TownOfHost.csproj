@@ -1,0 +1,111 @@
+<!--配布用dllをビルドする前に必ずクリーンを入れること。そうしないとMergeDllIntoOutput.targetsが正常に動作しない可能性がある-->
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net6.0</TargetFramework>
+		<GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
+		<GenerateAssemblyInformationalVersionAttribute>false</GenerateAssemblyInformationalVersionAttribute>
+		<Description>fork by Town Of Host and Town Of Host-K</Description>
+		<Authors>ToritenKabosu, Tabasco, and TOH-F Supporters</Authors>
+		<langVersion>preview</langVersion>
+		<AssemblyName>TownOfHost-Fun</AssemblyName>
+		<NoWarn>MSB3246</NoWarn>
+		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+		<!-- [ 環境変数について ] -->
+		<!--このModをビルドする際は、初回のみ端末に以下の環境変数を設定する必要があります(コンマ区切り)。-->
+		<!--必ず設定するもの:TOHF_AU-->
+		<!--設定しなくてもよいもの:TOHF_DllTemp,TOHF_BepInExBundleTemp,TOHF_AU_2-->
+		<!--詳しくはwikiの「環境変数について」を参照。-->
+		<!--※環境変数として設定するべきものは、ここに直接設定しないでください-->
+		
+		<!-- [ 環境変数の設定方法 ] -->
+		<!--Windowsの場合-->
+		<!--1. Windowsキーを押してスタートメニューを開く-->
+		<!--2. 「環境変数」と検索する-->
+		<!--3. 「環境変数の編集」を選択する-->
+		<!--4. 「○○のユーザー環境変数(U)」の「新規(N)...」を選択する-->
+		<!--5. 変数名と値を設定する-->
+		<!--6. 「OK」を押す-->
+		<!--7. 完了。適用にはコードエディタの再起動が必要。-->
+		<!--Macの場合-->
+		<!--1. Finderを開く-->
+		<!--2. 「アプリケーション」→「ユーティリティ」を開く-->
+		<!--3. 「ターミナル」を起動する-->
+		<!--4. 以下のコマンドを入力する-->
+		<!--   export 変数名="値"-->
+		<!--5. Enterキーを押す-->
+		<!--6. 設定完了。適用されるのは現在のターミナルセッションのみ。-->
+		<!--7. 恒久的に設定する場合は、~/.zshrc に設定を追加する-->
+		<!--8. 設定を保存し、source ~/.zshrc を実行する-->
+		<!--9. 完了。-->
+				
+		<!--以下の2つは変更不要-->
+		<!--dotnet-->
+		<dotnetPath>$(TOHF_AU)\dotnet</dotnetPath>
+		<!--BepInEx-->
+		<BepInExPath>$(TOHF_AU)\BepInEx</BepInExPath>
+	</PropertyGroup>
+	
+	<PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+		<DebugType>full</DebugType>
+		<DebugSymbols>true</DebugSymbols>
+		<Optimize>false</Optimize>
+	</PropertyGroup>
+	<ItemGroup>
+		<!--dll参照の設定-->
+		<!--[通常時] 手元のAmong Usインストールから参照-->
+		<Reference Include="$(BepInExPath)\core\*.dll" Condition="'$(UseNuGetReferences)' != 'true'" />
+		<Reference Include="$(BepInExPath)\interop\*.dll" Condition="'$(UseNuGetReferences)' != 'true'" />
+		<!--[CI時] BepInEx公式NuGetフィードから参照-->
+		<PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.735" GeneratePathProperty="true" Condition="'$(UseNuGetReferences)' == 'true'" />
+		<PackageReference Include="BepInEx.IL2CPP.MSBuild" Version="2.0.1" PrivateAssets="all" Condition="'$(UseNuGetReferences)' == 'true'" />
+		<PackageReference Include="AmongUs.GameLibs.Steam.ToritenKabosu" Version="*" GeneratePathProperty="true" Condition="'$(UseNuGetReferences)' == 'true'" />
+		<!--埋め込みリソースの設定-->
+		<EmbeddedResource Include=".\Resources\**" />
+	</ItemGroup>
+	<ItemGroup>
+		<!--ビルド/埋め込みリソースの除外設定-->
+		<Compile Remove="TownOfHost-Fun-Testing\**" />
+		<EmbeddedResource Remove="TownOfHost-Fun-Testing\**" />
+		<None Remove="TownOfHost-Fun-Testing\**" />
+		<EmbeddedResource Remove=".\Resources\Button\TOH-K\Archive\**" />
+		<None Remove=".\Resources\Button\TOH-K\Archive\**" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="ILRepack.Lib.MSBuild.Task" Version="2.0.46">
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+		<PackageReference Include="Microsoft.DiaSymReader.Pdb2Pdb" Version="1.1.0-beta2-19528-01">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="NAudio" Version="2.2.1" />
+		<PackageReference Include="System.Text.Encoding.CodePages" Version="9.0.0" />
+		<PackageReference Include="csv" Version="2.0.87" />
+		<PackageReference Include="GitInfo" Version="2.0.20">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+	<!--NAudio.v.2.2.1の導入をお願いします-->
+	<PropertyGroup>
+		<NAudioCoreSource Condition="'$(NAudioCoreSource)' == '' and '$(PkgNAudio_Core)' != ''">$(PkgNAudio_Core)\lib\netstandard2.0\NAudio.Core.dll</NAudioCoreSource>
+		<NAudioCoreSource Condition="'$(NAudioCoreSource)' == ''">$(UserProfile)\.nuget\packages\naudio.core\2.2.1\lib\netstandard2.0\NAudio.Core.dll</NAudioCoreSource>
+	</PropertyGroup>
+	<Target Name="CopyNAudioCore" AfterTargets="Build">
+		<ItemGroup>
+			<NAudioCore Include="$(NAudioCoreSource)" />
+		</ItemGroup>
+		<Copy SourceFiles="@(NAudioCore)" DestinationFolder="$(TOHF_AU)/dotnet/" SkipUnchangedFiles="true" Condition="'$(TOHF_AU)' != '' and Exists('$(TOHF_AU)')" />
+		<Copy SourceFiles="@(NAudioCoreAfterRepack)" DestinationFolder="$(TOHF_AU)/dotnet/" Condition="'$(TOHF_AU)' != '' and Exists('$(TOHF_AU)')" />
+	</Target>
+	<Target Name="CopyNAudioCoreAfterILRepack" AfterTargets="ILRepack" Condition="'$(Configuration)' == 'Release'">
+		<ItemGroup>
+			<NAudioCoreAfterRepack Include="$(NAudioCoreSource)" />
+		</ItemGroup>
+		<Copy SourceFiles="@(NAudioCoreAfterRepack)" DestinationFolder="$(TOHF_AU)/dotnet/" />
+	</Target>
+	
+	<!--TOH-Fのdllへ他のdllを埋め込む-->
+	<Import Project="MergeDllIntoOutput.targets" Condition="Exists('MergeDllIntoOutput.targets')" />
+</Project>

@@ -1,0 +1,20 @@
+{
+  "Vega": "織姫",
+  "VegaInfo": "彦星に会いたくて",
+  "VegaInfoLong": "<color=#b0c4de>彦星</color>とのコンビネーション役職。\n\n彦星に会いたい健気な織姫。\n1ターンに一度、彦星と合流しキルボタンを押すことで逢い引き出来る。\n一定回数逢い引きすると彦星にランダムなバフ属性がつく。\n彦星が死亡、または役職変化した場合会議後に後追いする",
+  "VegaRendezvousCooldown": "逢い引きのクールダウン",
+  "VegaCanUseVent": "織姫がベントを使えるか",
+  "VegaAltairCanUseVent": "彦星がベントを使えるか",
+  "VegaBuffThreshold": "バフが貰える逢い引き回数",
+  "VegaKillCooldownThreshold": "キルクールが短縮される逢い引き回数",
+  "VegaKillCooldownAmount": "短縮されるキルクール",
+  "VegaMinimumKillCooldown": "最短のキルクール",
+  "VegaRevealKillableFactions": "キル可能陣営がわかるか",
+  "VegaRKFThreshold": "必要な逢い引き回数",
+  "VegaFactionBasedStarColor": "陣営毎に星の色が変わる",
+  "VegaAddWin": "相方が勝利した場合その相方も追加勝利する",
+  "Altair": "彦星",
+  "AltairInfo": "この船を流れ星にしよう",
+  "AltairInfoLong": "<color=#f1d9d9>織姫</color>とのコンビネーション役職。\n\n織姫のために船を沈めようとする彦星。\nキルボタンを持ちベントを使える。\n織姫と合流し逢い引きする事で様々なバフ属性を貰える。\nまた、逢い引き回数に応じてキルクール短縮、キル可能役職がわかる等の強化が施される。",
+  "VegaandAltair": "織姫</color>と<#b0c4de>彦星</color>"
+}

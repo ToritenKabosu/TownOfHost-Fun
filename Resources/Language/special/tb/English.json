@@ -1,0 +1,20 @@
+{
+  "Vega": "Vega",
+  "VegaInfo": "Meet Altair...",
+  "VegaInfoLong": "",
+  "VegaRendezvousCooldown": "Rendezvous Cooldown",
+  "VegaCanUseVent": "",
+  "VegaAltairCanUseVent": "",
+  "VegaBuffThreshold": "",
+  "VegaKillCooldownThreshold": "",
+  "VegaKillCooldownAmount": "",
+  "VegaMinimumKillCooldown": "",
+  "VegaRevealKillableFactions": "",
+  "VegaRKFThreshold": "",
+  "VegaFactionBasedStarColor": "",
+  "VegaAddWin": "",
+  "Altair": "Altair",
+  "AltairInfo": "Let's make this ship a shooting star",
+  "AltairInfoLong": "",
+  "VegaandAltair": "Vega And Altair"
+}
