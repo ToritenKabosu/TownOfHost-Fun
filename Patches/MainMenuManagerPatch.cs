@@ -1279,9 +1279,9 @@ namespace TownOfHost
                     VersionMenu.SetActive(false);
                 //if (betaVersionMenu != null)
                 //    betaVersionMenu.SetActive(false);
-                if (Statistics_TMP.gameObject != null)
+                if (Statistics_TMP)
                     Statistics_TMP.gameObject.SetActive(false);
-                if (Statistics_ScrollStuff?.gameObject != null)
+                if (Statistics_ScrollStuff)
                     Statistics_ScrollStuff?.gameObject.SetActive(false);
 
                 {

@@ -126,7 +126,9 @@ public sealed class Parasite : RoleBase, IImpostor, IUsePhantomButton, ISystemTy
 
                 _ = new LateTask(() =>
                 {
+                    if (!Player || !GameStates.IsInGame) return;
                     var state = Player.GetState();
+                    if (state == null) return;
                     state.taskState ??= new();
                     state.InitTask(Player);
                     if (AmongUsClient.Instance.AmHost)
