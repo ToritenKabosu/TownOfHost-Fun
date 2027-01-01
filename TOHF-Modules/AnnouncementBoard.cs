@@ -181,6 +181,145 @@ public static class AnnouncementBoard
         return body.Replace("\r\n", "\n").Replace('\r', '\n').Trim('\r', '\n');
     }
 
+    private static string FormatMarkdownBody(string body)
+    {
+        var normalized = NormalizeBody(body);
+        if (normalized.Length == 0) return "";
+
+        var lines = normalized.Split('\n');
+        var result = new StringBuilder(normalized.Length);
+        for (var i = 0; i < lines.Length; i++)
+        {
+            if (i > 0) result.Append('\n');
+
+            var line = lines[i];
+            var headingLength = 0;
+            while (headingLength < line.Length && headingLength < 6 && line[headingLength] == '#')
+                headingLength++;
+
+            if (headingLength > 0 && headingLength < line.Length && line[headingLength] == ' ')
+            {
+                result.Append("<b>").Append(RenderInlineMarkdown(line.Substring(headingLength + 1))).Append("</b>");
+                continue;
+            }
+
+            var indentLength = 0;
+            while (indentLength < line.Length && (line[indentLength] == ' ' || line[indentLength] == '\t'))
+                indentLength++;
+
+            var markerLength = GetListMarkerLength(line, indentLength);
+            if (markerLength > 0)
+            {
+                AppendEscapedText(result, line.Substring(0, indentLength));
+                if (char.IsDigit(line[indentLength]))
+                    AppendEscapedText(result, line.Substring(indentLength, markerLength));
+                else
+                    result.Append("- ");
+                result.Append(RenderInlineMarkdown(line.Substring(indentLength + markerLength)));
+                continue;
+            }
+
+            result.Append(RenderInlineMarkdown(line));
+        }
+
+        return result.ToString();
+    }
+
+    private static int GetListMarkerLength(string line, int start)
+    {
+        if (start >= line.Length) return 0;
+        if ((line[start] == '-' || line[start] == '+' || line[start] == '*')
+            && start + 1 < line.Length && char.IsWhiteSpace(line[start + 1]))
+            return 2;
+
+        var index = start;
+        while (index < line.Length && char.IsDigit(line[index]))
+            index++;
+
+        return index > start && index + 1 < line.Length && line[index] == '.' && char.IsWhiteSpace(line[index + 1])
+            ? index - start + 2
+            : 0;
+    }
+
+    private static string RenderInlineMarkdown(string text, bool parseBold = true)
+    {
+        var result = new StringBuilder(text.Length);
+        for (var i = 0; i < text.Length;)
+        {
+            if (parseBold && i + 1 < text.Length && text[i] == '*' && text[i + 1] == '*')
+            {
+                var end = text.IndexOf("**", i + 2, StringComparison.Ordinal);
+                if (end > i + 2)
+                {
+                    result.Append("<b>")
+                        .Append(RenderInlineMarkdown(text.Substring(i + 2, end - i - 2), false))
+                        .Append("</b>");
+                    i = end + 2;
+                    continue;
+                }
+            }
+
+            if (text[i] == '[')
+            {
+                var labelEnd = text.IndexOf("](", i + 1, StringComparison.Ordinal);
+                var urlEnd = labelEnd < 0 ? -1 : text.IndexOf(')', labelEnd + 2);
+                if (labelEnd > i + 1 && urlEnd > labelEnd + 2)
+                {
+                    var label = text.Substring(i + 1, labelEnd - i - 1);
+                    var url = text.Substring(labelEnd + 2, urlEnd - labelEnd - 2);
+                    AppendEscapedText(result, label);
+                    if (IsAllowedAnnouncementUrl(url))
+                        result.Append(" (").Append(EscapeTmpText(url)).Append(')');
+                    i = urlEnd + 1;
+                    continue;
+                }
+            }
+
+            AppendEscapedCharacter(result, text[i]);
+            i++;
+        }
+
+        return result.ToString();
+    }
+
+    private static bool IsAllowedAnnouncementUrl(string value)
+    {
+        if (string.IsNullOrWhiteSpace(value)) return false;
+        foreach (var character in value)
+            if (char.IsWhiteSpace(character) || character == '<' || character == '>')
+                return false;
+
+        return Uri.TryCreate(value, UriKind.Absolute, out var uri)
+               && uri.IsWellFormedOriginalString()
+               && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps)
+               && !string.IsNullOrEmpty(uri.Host)
+               && string.IsNullOrEmpty(uri.UserInfo);
+    }
+
+    private static string EscapeTmpText(string text)
+    {
+        var result = new StringBuilder(text.Length);
+        AppendEscapedText(result, text);
+        return result.ToString();
+    }
+
+    private static void AppendEscapedText(StringBuilder result, string text)
+    {
+        foreach (var character in text)
+            AppendEscapedCharacter(result, character);
+    }
+
+    private static void AppendEscapedCharacter(StringBuilder result, char character)
+    {
+        switch (character)
+        {
+            case '&': result.Append("&amp;"); break;
+            case '<': result.Append("&lt;"); break;
+            case '>': result.Append("&gt;"); break;
+            default: result.Append(character); break;
+        }
+    }
+
     private static string SeenPath => Path.Combine(Paths.ConfigPath, SeenFileName);
 
     private static void LoadSeen()
@@ -216,7 +355,7 @@ public static class AnnouncementBoard
         var sb = new StringBuilder();
         var body = Pick(item.Body, item.BodyEn);
         if (string.IsNullOrEmpty(body)) body = Pick(item.Summary, item.SummaryEn);
-        if (!string.IsNullOrEmpty(body)) sb.Append(body);
+        if (!string.IsNullOrEmpty(body)) sb.Append(FormatMarkdownBody(body));
 
         if (item.Issues.Count > 0)
         {
@@ -228,15 +367,15 @@ public static class AnnouncementBoard
 
                 var issueTitle = NormalizeBody(Pick(issue.Title, issue.TitleEn));
                 if (!string.IsNullOrEmpty(issueTitle))
-                    sb.Append("<size=110%><b>").Append(issueTitle).Append("</b></size>");
+                    sb.Append("<b>").Append(FormatMarkdownBody(issueTitle)).Append("</b>");
 
-                sb.Append(issueTitle.Length > 0 ? "\n" : "").Append("<size=90%><b>[")
+                sb.Append(issueTitle.Length > 0 ? "\n" : "").Append("<b>[")
                     .Append(StatusText(issue.Status))
-                    .Append("]</b></size>");
+                    .Append("]</b>");
 
                 var issueBody = NormalizeBody(Pick(issue.Body, issue.BodyEn));
                 if (!string.IsNullOrEmpty(issueBody))
-                    sb.Append("\n").Append(issueBody);
+                    sb.Append("\n").Append(FormatMarkdownBody(issueBody));
             }
         }
         return sb.ToString();
@@ -254,7 +393,7 @@ public static class AnnouncementBoard
                 Number = int.MaxValue - i,
                 Title = title,
                 SubTitle = SeverityPrefix(item.Severity),
-                ShortTitle = $"<{Main.ModColor}>{title}</color>",
+                ShortTitle = $"<{Main.ModColor}>{EscapeTmpText(title)}</color>",
                 Text = $"<size=0%>{Main.ForkId}_MOD</size>{BuildBody(item)}",
                 Language = (uint)DataManager.Settings.Language.CurrentLanguage,
                 Date = item.UpdatedAt,
